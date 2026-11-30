@@ -1,0 +1,19 @@
+Body{
+    background-color: #A14646;
+    color: #EB895B;
+    text-align: center;
+}
+main{
+    background-color: #FDB773;
+    color: #DA6556;
+    margin-left: -7px;
+    margin-right: -7px;
+    text-align: center;
+
+}
+footer{
+    text-align: center;
+}
+ol{
+    list-style-type: none;
+}
