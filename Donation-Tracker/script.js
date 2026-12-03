@@ -11,13 +11,14 @@ const validate = (e) => {
     // Determine if the form has errors
     if (formHasErrors()) {
         console.log("Validation failed");
+
         // Prevents the form from submitting
         e.preventDefault();
         return false;
     }
+
     console.log("Validation passed");
     return true;
-
 }
 
 /*
@@ -26,65 +27,96 @@ const validate = (e) => {
  * return   True if an error was found; False if no errors were found
  */
 const formHasErrors = () => {
-    let errorFlag = false
+    let errorFlag = false;
 
-    const requiredTextFields = ["name", "email"]
+    const requiredTextFields = ["name", "email"];
 
     for (const field of requiredTextFields) {
-        let textField = document.getElementById(field)
+        let textField = document.getElementById(field);
 
         if (!formFieldHasInput(textField)) {
             console.log("Missing input:", field);
-            document.getElementById(field + "_error").style.display = "block"
+
+            document.getElementById(field + "_error").style.display = "block";
 
             if (!errorFlag) {
-                textField.focus()
+                textField.focus();
             }
 
-            errorFlag = true
+            errorFlag = true;
         }
     }
 
+    // Validate email format
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const email = document.getElementById("email")
-    let emailValue = email.value
+    const email = document.getElementById("email");
+    let emailValue = email.value;
 
     console.log("Email tested:", emailValue, "valid:", regex.test(emailValue));
 
-    if (!regex.test(emailValue)) {
-        document.getElementById("email_error").style.display = "block"
+    if (emailValue.trim() !== "" && !regex.test(emailValue)) {
+        document.getElementById("email_error").style.display = "block";
 
         if (!errorFlag) {
-            email.focus()
-            email.select()
+            email.focus();
+            email.select();
         }
 
-        errorFlag = true
+        errorFlag = true;
     }
 
-    const donationAmount = document.getElementById("donation_amount")
+    // Validate donation amount
+    const donationAmount = document.getElementById("donation_amount");
 
     if (donationAmount.value === "") {
         console.log("No donation entered");
-        document.getElementById("donation_amount_error").style.display = "block"
+
+        document.getElementById("donation_amount_error").style.display = "block";
 
         if (!errorFlag) {
-            genre.focus()
+            donationAmount.focus();
         }
-        errorFlag = true
+
+        errorFlag = true;
     }
-    const dateField = document.getElementById("donation_date")
+
+    // Validate donation date
+    const dateField = document.getElementById("donation_date");
+
     console.log("Date check:", dateField.value, "min:", dateField.min, "max:", dateField.max);
+
+    if (dateField.value === "") {
+        console.log("No date entered");
+
+        document.getElementById("donation_date_error").style.display = "block";
+
+        if (!errorFlag) {
+            dateField.focus();
+        }
+
+        errorFlag = true;
+    }
+
+    return errorFlag;
 }
 
+/*
+ * Hides all error messages on the page.
+ */
 const hideAllErrors = () => {
-    const errorFields = document.getElementsByClassName("error")
+    const errorFields = document.getElementsByClassName("error");
 
     for (const field of errorFields) {
-        field.style.display = "none"
+        field.style.display = "none";
     }
 }
 
+/*
+ * Checks whether a form field contains input.
+ *
+ * @param fieldElement   The form field to check
+ * @returns              True if input exists; False otherwise
+ */
 const formFieldHasInput = (fieldElement) => {
     if (fieldElement.value == null || fieldElement.value.trim() == "") {
         return false;
@@ -92,3 +124,12 @@ const formFieldHasInput = (fieldElement) => {
 
     return true;
 }
+
+// Wait until the page has loaded before attaching the event listener
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("survey_form");
+
+    console.log("Form found:", form);
+
+    form.addEventListener("submit", validate);
+});

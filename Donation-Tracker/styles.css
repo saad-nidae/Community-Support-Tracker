@@ -20,3 +20,8 @@ footer {
 ol {
     list-style-type: none;
 }
+
+.error {
+    display: none;
+    color: red;
+}
