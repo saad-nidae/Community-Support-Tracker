@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="styles.css" rel="Stylesheet" />
+    <title>Donation Tracker</title>
+</head>
+
+<body>
+    <header>
+        <h1>
+            Community Support Tracker
+        </h1>
+    </header>
+    <nav>
+        <a href="">Donation Tracker</a>
+        <a href="">Volunteer Hours Tracker</a>
+        <a href="">Event Signup</a>
+
+    </nav>
+    <main>
+        <h2>
+            Heading 2 Text
+        </h2>
+        <form action="submit">
+            <ol>
+                <fieldset>
+                    <legend>Your Details</legend>
+                    <ol>
+                        <li class="formfield">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" autofocus>
+                            <div class="error" id="name_error">* Please enter your full name.</div>
+                        </li>
+
+                        <li class="formfield">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email">
+                            <div class="error" id="email_error">* Please enter your email.</div>
+                        </li>
+                        <li class="formfield">
+                            <label for="donationAmount">Donation Amount</label>
+                            <input type="number" id="donationAmount" name="donationAmount">
+                            <div class="error" id="donation_error">* Please enter an amount.</div>
+                        </li>
+                        <li>
+                            <label for="donation-date">Date of Donation:</label>
+                            <input type="date" id="donation-date" name="donation_date" required>
+                            <div class="error" id="date_error">* Please enter a date.</div>
+
+                        </li>
+                    </ol>
+                </fieldset>
+                <fieldset>
+                    <legend>Other Information we should know? Optional*</legend>
+                    <textarea id="message" name="message" rows="4" placeholder="Type your message here"></textarea>
+                </fieldset>
+
+                <div class="submit-button">
+                    <button type="reset">Clear Survey</button>
+                    <button type="submit">Submit Form</button>
+                </div>
+        </form>
+    </main>
+    <footer>
+        <div>
+            Copy Rights
+        </div>
+        <div>
+            About section
+        </div>
+        <div>
+            About team
+        </div>
+    </footer>
+</body>
+
+</html>
