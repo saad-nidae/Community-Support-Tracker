@@ -71,11 +71,24 @@ const formHasErrors = () => {
         if (!errorFlag) {
             genre.focus()
         }
-
         errorFlag = true
     }
-
     const dateField = document.getElementById("donation_date")
-
     console.log("Date check:", dateField.value, "min:", dateField.min, "max:", dateField.max);
+}
+
+const hideAllErrors = () => {
+    const errorFields = document.getElementsByClassName("error")
+
+    for (const field of errorFields) {
+        field.style.display = "none"
+    }
+}
+
+const formFieldHasInput = (fieldElement) => {
+    if (fieldElement.value == null || fieldElement.value.trim() == "") {
+        return false;
+    }
+
+    return true;
 }
