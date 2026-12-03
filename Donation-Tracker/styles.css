@@ -2,7 +2,12 @@ Body {
     background-color: #A14646;
     color: #EB895B;
     text-align: center;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
 }
+
 
 main {
     background-color: #FDB773;
