@@ -134,6 +134,19 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", validate);
 });
 
+
+/**
+ * Updates the DOM.
+ * @param {number} value The value to be displayed in the result.
+ */
+function updateDOM(value) {
+    let resultDiv = document.getElementById("result");
+
+    if (resultDiv) {
+        resultDiv.innerText = `The result of the operation is ${value}`;
+    }
+}
+
 /**
  * Initializes the page.
  */
