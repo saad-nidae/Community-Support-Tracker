@@ -103,9 +103,12 @@ const formHasErrors = () => {
 
     // Validate donation amount
     const donationAmount = document.getElementById("donation_amount");
-
-    if (donationAmount.value === "") {
-        console.log("No donation entered");
+    if (
+        donationAmount.value === "" ||
+        isNaN(donationAmount.value) ||
+        Number(donationAmount.value) <= 0
+    ) {
+        console.log("Invalid donation amount");
 
         document.getElementById("donation_amount_error").style.display = "block";
 
