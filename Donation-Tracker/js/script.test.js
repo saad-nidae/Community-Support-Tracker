@@ -18,7 +18,7 @@ const fs = require("fs");
 const path = require("path");
 
 // Reads the HTML the script being tested works with
-const html = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf-8");
+const html = fs.readFileSync(path.resolve(__dirname, "../tracker.html"), "utf-8");
 
 // Executes before each test in the module
 beforeEach(() => {

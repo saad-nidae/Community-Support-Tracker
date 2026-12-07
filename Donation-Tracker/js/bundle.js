@@ -5,6 +5,20 @@
     Eric Tarrant
  */
 
+/**
+* Processes the donation form data.
+*
+* @returns {Object} An object containing the donation information.
+*/
+const processDonation = () => {
+    return {
+        charity_name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        donation_amount: Number(document.getElementById("donation_amount").value),
+        donation_date: document.getElementById("donation_date").value,
+        message: document.getElementById("message").value.trim()
+    };
+};
 const validate = (e) => {
     // Hides all error elements on the page
     hideAllErrors();
