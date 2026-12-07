@@ -125,35 +125,18 @@ const formFieldHasInput = (fieldElement) => {
     return true;
 }
 
-// Wait until the page has loaded before attaching the event listener
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("survey_form");
-
-    console.log("Form found:", form);
-
-    form.addEventListener("submit", validate);
-});
-
-
-/**
- * Updates the DOM.
- * @param {number} value The value to be displayed in the result.
- */
-function updateDOM(value) {
-    let resultDiv = document.getElementById("result");
-
-    if (resultDiv) {
-        resultDiv.innerText = `The result of the operation is ${value}`;
-    }
-}
 
 /**
  * Initializes the page.
  */
 function init() {
-    let result = addNumbers(10, 20);
+    const form = document.getElementById("survey_form");
 
-    updateDOM(result);
+    console.log("Form found:", form);
+
+    if (form) {
+        form.addEventListener("submit", validate);
+    }
 }
 
 // Determine if the script is running in the browser
@@ -162,4 +145,10 @@ if (typeof window !== "undefined") {
 }
 
 // Allows the methods to be accessed by a node module
-module.exports = { addNumbers, updateDOM, init };
+module.exports = {
+    validate,
+    formHasErrors,
+    hideAllErrors,
+    formFieldHasInput,
+    init
+};
