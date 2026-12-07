@@ -34,7 +34,7 @@ describe("Donation Tracker Tests", () => {
         document.getElementById("email").value = "eric@example.com";
         document.getElementById("donation_amount").value = "25";
         document.getElementById("donation_date").value = "2026-12-03";
-        document.getElementById("message").value = "Thank you!";
+        document.getElementById("message").value = "Test";
     });
 
     // unit tests
@@ -88,7 +88,7 @@ describe("Donation Tracker Tests", () => {
                 email: "eric@example.com",
                 donation_amount: 25,
                 donation_date: "2026-12-03",
-                message: "Thank you!"
+                message: "Test"
             });
         });
     });
@@ -114,7 +114,7 @@ describe("Donation Tracker Tests", () => {
                 email: "eric@example.com",
                 donation_amount: 25,
                 donation_date: "2026-12-03",
-                message: "Thank you!"
+                message: "Test"
             });
         });
 
