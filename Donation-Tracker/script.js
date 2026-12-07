@@ -133,3 +133,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", validate);
 });
+
+/**
+ * Initializes the page.
+ */
+function init() {
+    let result = addNumbers(10, 20);
+
+    updateDOM(result);
+}
+
+// Determine if the script is running in the browser
+if (typeof window !== "undefined") {
+    window.onload = init;
+}
+
+// Allows the methods to be accessed by a node module
+module.exports = { addNumbers, updateDOM, init };
