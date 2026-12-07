@@ -110,7 +110,7 @@ button {
 }
 
 .error {
-    display: block;
+    display: none;
     min-height: 1.4em;
     color: #7a0000;
     font-size: 0.875rem;
