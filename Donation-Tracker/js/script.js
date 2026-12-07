@@ -38,6 +38,23 @@ const validate = (e) => {
     console.log("Validation passed");
     return true;
 }
+/**
+ * Handles the donation form submission.
+ *
+ * @param e The form submission event.
+ */
+const submitDonation = (e) => {
+    // Prevents the browser from submitting the form
+    e.preventDefault();
+
+    // Validate the form before processing donation data
+    if (validate(e)) {
+        // Store donation information in the temporary object
+        Object.assign(donationData, processDonation());
+
+        console.log("Donation submitted:", donationData);
+    }
+};
 
 /*
  * Does all the error checking for the form.
@@ -153,7 +170,7 @@ function init() {
     console.log("Form found:", form);
 
     if (form) {
-        form.addEventListener("submit", validate);
+        form.addEventListener("submit", submitDonation);
     }
 }
 
