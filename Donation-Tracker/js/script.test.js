@@ -1,4 +1,3 @@
-
 /**
  * Defines the test cases for the Donation Tracker script.js module.
  *
@@ -10,16 +9,10 @@ const fs = require("fs");
 const path = require("path");
 
 const {
-    formHasErrors,
-    processDonation,
-    donationData,
-    init
-} = require("./script");
+    formHasErrors, processDonation, donationData, init } = require("./script");
 
 const html = fs.readFileSync(
-    path.resolve(__dirname, "../tracker.html"),
-    "utf-8"
-);
+    path.resolve(__dirname, "../tracker.html"), "utf-8");
 
 describe("Donation Tracker Tests", () => {
 
@@ -31,7 +24,7 @@ describe("Donation Tracker Tests", () => {
 
         // Set valid default values
         document.getElementById("name").value = "Eric Tarrant";
-        document.getElementById("email").value = "eric@example.com";
+        document.getElementById("email").value = "eric@gmail.com";
         document.getElementById("donation_amount").value = "25";
         document.getElementById("donation_date").value = "2026-12-03";
         document.getElementById("message").value = "Test";
@@ -111,7 +104,7 @@ describe("Donation Tracker Tests", () => {
 
             expect(donationData).toEqual({
                 charity_name: "Eric Tarrant",
-                email: "eric@example.com",
+                email: "eric@gmail.com",
                 donation_amount: 25,
                 donation_date: "2026-12-03",
                 message: "Test"
