@@ -1,0 +1,23 @@
+{
+  "name": "community-support-tracker",
+  "version": "1.0.0",
+  "description": "FED Project",
+  "homepage": "https://github.com/saad-nidae/Community-Support-Tracker#readme",
+  "bugs": {
+    "url": "https://github.com/saad-nidae/Community-Support-Tracker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saad-nidae/Community-Support-Tracker.git"
+  },
+  "license": "ISC",
+  "author": "Saad Nidae, Daniel Zarco, Eric Tarrant",
+  "type": "commonjs",
+  "main": "volunteer.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
