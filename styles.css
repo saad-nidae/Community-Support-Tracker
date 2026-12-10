@@ -1,4 +1,4 @@
-Body{
+Body {
     background-color: #A14646;
     color: #fbc982;
     text-align: center;
@@ -13,10 +13,19 @@ main {
     text-align: center;
 }
 
-h1 { font-size: 2.25rem; line-height: 1.2; font-weight: 700; }
-h2 { font-size: 1.75rem; line-height: 1.25; font-weight: 600; }
+h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
 
-nav, footer{
+h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -24,23 +33,36 @@ nav, footer{
     padding: 1rem;
 }
 
-nav a, footer div{
+nav a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 0 1rem;
-    margin-left: 40px;
-    margin-right: 40px;
     color: #FDB773;
 }
 
-form { max-width: 32rem; margin: 0 auto; }
+form {
+    max-width: 32rem;
+    margin: 0 auto;
+}
 
-ol {list-style-type: none; padding: 0; }
+ol {
+    list-style-type: none;
+    padding: 0;
+}
 
-li { margin-bottom: 1rem; text-align: left; }
+li {
+    margin-bottom: 1rem;
+    text-align: left;
+}
 
-label, legend { display: block; font-weight: 600; margin-bottom: 0.25rem; color: #3b1414; }
+label,
+legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #3b1414;
+}
 
 input[type="text"],
 input[type="number"],
@@ -49,12 +71,16 @@ input[type="date"] {
     min-height: 44px;
     padding: 0.5rem;
     border: 2px solid #A14646;
-    border-radius: 0.25rem;          /* --radius-sm */
+    border-radius: 0.25rem;
+    /* --radius-sm */
     font-size: 1rem;
     box-sizing: border-box;
 }
 
-fieldset { border: 2px solid #A14646; border-radius: 0.5rem; }
+fieldset {
+    border: 2px solid #A14646;
+    border-radius: 0.5rem;
+}
 
 fieldset label {
     display: inline-flex;
@@ -72,21 +98,36 @@ button {
     background-color: #A14646;
     color: #ffffff;
     border: none;
-    border-radius: 0.5rem;           /* --radius-md */
+    border-radius: 0.5rem;
+    /* --radius-md */
     font-size: 1rem;
     cursor: pointer;
 }
 
-:focus-visible { outline: 3px solid #5c2727; outline-offset: 2px; }
-
-.error { display: block; min-height: 1.4em; color: #7a0000; font-size: 0.875rem; line-height: 1.4; }
-
-#form-message { color: #1d4d1d; font-weight: 600; }
-
-@media (min-width: 1024px) {
-    main { padding: 2rem 1.5rem; }
+:focus-visible {
+    outline: 3px solid #5c2727;
+    outline-offset: 2px;
 }
 
-footer{
+.error {
+    display: none;
+    min-height: 1.4em;
+    color: #7a0000;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+#form-message {
+    color: #1d4d1d;
+    font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+    main {
+        padding: 2rem 1.5rem;
+    }
+}
+
+footer {
     text-align: center;
 }
