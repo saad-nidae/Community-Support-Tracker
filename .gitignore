@@ -1,0 +1,6 @@
+# Node dependencies
+node_modules/
+
+# Jest test files
+tests/
+*.test.js
