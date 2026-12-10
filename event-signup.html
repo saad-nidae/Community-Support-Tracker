@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="styles.css" rel="Stylesheet"/>
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>
+            Community Support Tracker
+        </h1>
+    </header>
+    <nav>
+        <a href="">Donation Tracker</a>
+        <a href="">Volunteer Hours Tracker</a>
+        <a href="">Event Signup</a>
+
+    </nav>
+    <main>
+        <h2>
+            Event Signup Form
+        </h2>
+        <form id="eventSignupForm" action="submit" novalidate>
+            <ol>
+
+                <li>
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" name="eventName">
+                    <span class="error" id="eventNameError"></span>
+                </li>
+
+                <li>
+                    <label for="companyName">Company Representative Name</label>
+                    <input type="text" id="companyName" name="companyName">
+                    <span class="error" id="companyNameError"></span>
+                </li>
+
+                <li>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                    <span class="error" id="emailError"></span>
+                </li>
+                <li> 
+                    <label for="roleSelect">Role Selection</label>
+                    <select id="roleSelect" name="roleSelect">
+                        <option value="">Select a role</option>
+                        <option value="sponsor">Sponsor</option>
+                        <option value="organizer">Organizer</option>
+                        <option value="volunteer">Volunteer</option>
+                    </select>
+                    <span class="error" id="roleSelectError"></span>
+                </li>
+            </ol>
+            <button type="submit">Submit</button>
+
+            <p id="form-message" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+    <footer>
+        <div>Copy Rights</div>
+        <div>About section</div>
+        <div>About team</div>
+    </footer>
+    <script src="event-signup.js"></script>
+</body>
+</html>
