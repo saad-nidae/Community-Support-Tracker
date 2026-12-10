@@ -7,6 +7,7 @@
  * @type {Object}
  */
 
+
 let eventSignupData = {};
 
 /**

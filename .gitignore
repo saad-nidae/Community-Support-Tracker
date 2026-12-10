@@ -4,3 +4,6 @@ node_modules/
 # Jest test files
 tests/
 *.test.js
+
+*package.json
+*package-lock.json

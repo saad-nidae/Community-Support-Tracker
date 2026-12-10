@@ -16,7 +16,7 @@ main {
 h1 { font-size: 2.25rem; line-height: 1.2; font-weight: 700; }
 h2 { font-size: 1.75rem; line-height: 1.25; font-weight: 600; }
 
-nav {
+nav, footer{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -24,11 +24,13 @@ nav {
     padding: 1rem;
 }
 
-nav a {
+nav a, footer div{
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 0 1rem;
+    margin-left: 40px;
+    margin-right: 40px;
     color: #FDB773;
 }
 
