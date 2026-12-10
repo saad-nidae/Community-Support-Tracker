@@ -34,12 +34,12 @@
 ## 5. Accessibility Standards
 
 * Touch Targets: All interactive elements (`nav a`, `button`, inputs, and `fieldset label`) must have a minimum height/width of `44px`.
-* **Focus States (`:focus-visible`): `3px solid #5c2727` outline with a `2px` offset for keyboard navigation.
+* Focus States (`:focus-visible`): `3px solid #5c2727` outline with a `2px` offset for keyboard navigation.
 * Form Feedback: Error messages (`.error`) stay hidden (`display: none`) until triggered and reserve `1.4em` minimum height to prevent layout shifts.
 
 
-## 4. Accessibility & States
-- **Focus States:** Never remove `:focus-visible` outlines without providing a high-contrast custom focus ring.
-- **Contrast:** All body text must maintain at least a `4.5:1` contrast ratio against its background.
-- **Interactive Targets:** Buttons and links must have a minimum clickable area of `44px × 44px` on touch screens.
-- **Motion:** Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
+## 6. Accessibility & States
+- Focus States: Never remove `:focus-visible` outlines without providing a high-contrast custom focus ring.
+- Contrast: All body text must maintain at least a `4.5:1` contrast ratio against its background.
+- Interactive Targets:** Buttons and links must have a minimum clickable area of `44px × 44px` on touch screens.
+- Motion: Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
