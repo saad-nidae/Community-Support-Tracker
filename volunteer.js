@@ -42,8 +42,10 @@ function handleSubmit(event) {
     temporaryData.push(processVolunteerData(rawData));
     document.getElementById('form-message').textContent =
         'Volunteer hours logged successfully!';
+    timeOut = setTimeout(() => {
+        document.getElementById('form-message').textContent = '';
+    }, 3000);
     form.reset();
-    document.getElementById('form-message').textContent = '';
 }
 
 // Checks the RAW values from the form
