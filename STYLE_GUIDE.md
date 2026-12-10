@@ -2,7 +2,7 @@
 
 ## 1. Color Palette
 
-* Primary Brand Red: `#A14646` (Page background, main text, borders, buttons)
+* Primary Brand Red: `#8f3838` (Page background, main text, borders, buttons)
 * Secondary Warm Peach: `#fbc982` (Main content background, header/footer text)
 * Navigation Link Gold: `#FDB773` (Nav links)
 * Dark Burgundy: `#3b1414` (Form labels and legends)
