@@ -2,7 +2,18 @@
     Date: 6/10/2024
 */
 
+/**
+ * stores the processed event signup form data
+ * @type {Object}
+ */
+
 let eventSignupData = {};
+
+/**
+ * Validates the event signup form data.
+ * @param {object} data - The form data to validate.
+ * @returns {object} - An object containing any validation errors.
+ */
 
 function validateForm(data) {
     const errors = {};
@@ -33,6 +44,12 @@ function validateForm(data) {
     return errors;
 }
 
+/**
+ * Processes the event signup form data by trimming whitespace.
+ * @param {Object} data - The form data to process.
+ * @returns {object} - An object containing the processed form data with trimmed whitespace.
+ */
+
 function processEventSignup(data) {
     return {
         eventName: data.eventName.trim(),
@@ -45,6 +62,12 @@ function processEventSignup(data) {
 if (typeof document !== "undefined") {
     const form = document.getElementById("eventSignupForm");
 
+    /**
+     * Handles the form submission event, validates the form data, and processes it if valid.
+     * @param {Event} event - The form submission event.
+     * @returns {void}
+     */
+    
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
