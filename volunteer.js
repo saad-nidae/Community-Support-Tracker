@@ -44,6 +44,7 @@ function handleSubmit(event) {
         'Volunteer hours logged successfully!';
     form.reset();
     document.getElementById('form-message').textContent = '';
+}
 
 // Checks the RAW values from the form
 // Returns { isValid: boolean, errors}
@@ -97,7 +98,7 @@ function processVolunteerData(data) {
 
 
 
-// ---------- Wiring ----------
+// Wiring up the form submission handler
 
 if (typeof document !== 'undefined') {
     const form = document.getElementById('volunteer-form');
@@ -106,7 +107,7 @@ if (typeof document !== 'undefined') {
     }
 }
 
-// Lets Jest import the functions; the browser ignores this block.
+// Jest importation of the functions; the browser ignores this block.
 if (typeof module !== 'undefined') {
     module.exports = { validateVolunteerData, processVolunteerData, temporaryData };
 }
