@@ -78,7 +78,7 @@ describe("Donation Tracker Tests", () => {
 
             expect(result).toEqual({
                 charity_name: "Eric Tarrant",
-                email: "eric@example.com",
+                email: "eric@gmail.com",
                 donation_amount: 25,
                 donation_date: "2026-12-03",
                 message: "Test"
