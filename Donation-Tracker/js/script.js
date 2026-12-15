@@ -10,6 +10,10 @@ const donationData = {};
 // Stores all donations.
 const donations = [];
 
+// Local storage.
+const localStorage = "donations";
+
+
 /**
  * Processes the donation form data.
  *
@@ -23,6 +27,62 @@ const processDonation = () => {
         donation_date: document.getElementById("donation_date").value,
         message: document.getElementById("message").value.trim()
     };
+};
+/**
+ * Displays all donations in the table.
+ */
+const displayDonations = () => {
+    const tableBody = document.getElementById("donation_table_body");
+
+    tableBody.innerHTML = "";
+
+    donations.forEach((donation, index) => {
+        const row = document.createElement("tr");
+        // Community Support (Charity Name).
+        const charityCell = document.createElement("td");
+        charityCell.textContent = donation.charity_name;
+        row.appendChild(charityCell);
+        // The donation amount.
+        const amountCell = document.createElement("td");
+        amountCell.textContent = "$" + donation.donation_amount.toFixed(2);
+        row.appendChild(amountCell);
+        // The donation date.
+        const dateCell = document.createElement("td");
+        dateCell.textContent = donation.donation_date;
+        row.appendChild(dateCell);
+        // The comment from donor.
+        const messageCell = document.createElement("td");
+        messageCell.textContent = donation.message;
+        row.appendChild(messageCell);
+        // The delete button.
+        const deleteCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.classList.add("delete_button");
+        deleteButton.dataset.index = index;
+
+        deleteCell.appendChild(deleteButton);
+        row.appendChild(deleteCell);
+
+        tableBody.appendChild(row);
+    });
+
+    updateTotal();
+};
+
+/**
+ * Calculates and displays the total donations.
+ */
+const updateTotal = () => {
+    const totalElement = document.getElementById("total_donated");
+
+    const total = donations.reduce((sum, donation) => {
+        return sum + Number(donation.donation_amount);
+    }, 0);
+
+    totalElement.textContent = total.toFixed(2);
 };
 
 const validate = (e) => {
@@ -56,9 +116,9 @@ const submitDonation = (e) => {
         Object.assign(donationData, processDonation());
         // Add donation to the array.
         donations.push({ ...donationData });
-        // Save donations to localStorage.
+        // Save to localStorage.
         saveDonations();
-        // Update table and summary.
+        // Update table
         displayDonations();
 
         console.log("Donation submitted:", donationData);
