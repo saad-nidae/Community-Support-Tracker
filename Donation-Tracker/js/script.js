@@ -7,6 +7,9 @@
 // Stores donation information temporarily.
 const donationData = {};
 
+// Stores all donations.
+const donations = [];
+
 /**
  * Processes the donation form data.
  *
@@ -51,6 +54,12 @@ const submitDonation = (e) => {
     if (validate(e)) {
         // Store donation information in the temporary object
         Object.assign(donationData, processDonation());
+        // Add donation to the array.
+        donations.push({ ...donationData });
+        // Save donations to localStorage.
+        saveDonations();
+        // Update table and summary.
+        displayDonations();
 
         console.log("Donation submitted:", donationData);
     }
@@ -163,26 +172,42 @@ const formFieldHasInput = (fieldElement) => {
     return true;
 }
 
-
 /**
  * Initializes the page.
  */
 function init() {
     const form = document.getElementById("survey_form");
+    const tableBody = document.getElementById("donation_table_body");
 
     console.log("Form found:", form);
+
+    // Load previously saved donations.
+    loadDonations();
+
+    // Display saved donations.
+    displayDonations();
 
     if (form) {
         form.addEventListener("submit", submitDonation);
     }
+
+    // Handle delete button clicks.
+    if (tableBody) {
+        tableBody.addEventListener("click", (e) => {
+            if (e.target.classList.contains("delete_button")) {
+                const index = Number(e.target.dataset.index);
+
+                deleteDonation(index);
+            }
+        });
+    }
 }
 
-// Determine if the script is running in the browser
 if (typeof window !== "undefined") {
     window.onload = init;
 }
 
-// Allows the methods to be accessed by a node module
+// Allows methods to be accessed by a Node module.
 module.exports = {
     validate,
     formHasErrors,
@@ -193,6 +218,9 @@ module.exports = {
     submitDonation,
     displayDonations,
     deleteDonation,
+    loadDonations,
+    saveDonations,
+    updateTotal,
     donations,
     donationData
 };
