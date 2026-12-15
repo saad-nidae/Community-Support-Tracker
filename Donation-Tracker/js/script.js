@@ -66,8 +66,7 @@ const displayDonations = () => {
         row.appendChild(charityCell);
         // The donation amount.
         const amountCell = document.createElement("td");
-        amountCell.textContent = "$" + donation.donation_amount.toFixed(2);
-        row.appendChild(amountCell);
+        amountCell.textContent = "$" + Number(donation.donation_amount).toFixed(2); row.appendChild(amountCell);
         // The donation date.
         const dateCell = document.createElement("td");
         dateCell.textContent = donation.donation_date;
@@ -147,14 +146,11 @@ const submitDonation = (e) => {
     if (validate(e)) {
         // Store donation information in the temporary object
         Object.assign(donationData, processDonation());
-        // Add donation to the array.
         donations.push({ ...donationData });
-        // Save to localStorage.
+        console.log("Donations array:", donations);
         saveDonations();
-        // Update table
         displayDonations();
-
-        console.log("Donation submitted:", donationData);
+        console.log("Table after update:", document.getElementById("donation_table_body").innerHTML);
     }
 };
 
@@ -292,7 +288,7 @@ function init() {
 }
 
 if (typeof window !== "undefined") {
-    window.onload = init;
+    window.addEventListener("DOMContentLoaded", init);
 }
 
 // Allows methods to be accessed by a Node module.

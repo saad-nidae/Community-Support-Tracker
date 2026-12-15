@@ -121,8 +121,6 @@ button {
     font-weight: 600;
 }
 
-/* Tables */
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -130,6 +128,20 @@ table {
     background-color: #ffffff;
     color: #3b1414;
     text-align: left;
+}
+
+#existing_donations {
+    max-width: 60rem;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #A14646;
+    color: #fbc982;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+#existing_donations h2 {
+    margin-bottom: 1rem;
 }
 
 th {
@@ -152,7 +164,14 @@ tbody tr:hover {
     background-color: #f5d9a5;
 }
 
-/* Delete Button */
+#donation_summary {
+    max-width: 60rem;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #A14646;
+    color: #fbc982;
+    border-radius: 0.5rem;
+}
 
 .delete_button {
     background-color: #A14646;
