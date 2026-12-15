@@ -191,5 +191,8 @@ module.exports = {
     init,
     processDonation,
     submitDonation,
+    displayDonations,
+    deleteDonation,
+    donations,
     donationData
 };
