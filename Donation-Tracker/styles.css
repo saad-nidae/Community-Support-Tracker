@@ -121,6 +121,50 @@ button {
     font-weight: 600;
 }
 
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem auto;
+    background-color: #ffffff;
+    color: #3b1414;
+    text-align: left;
+}
+
+th {
+    background-color: #A14646;
+    color: #fbc982;
+    padding: 1rem;
+    border: 1px solid #A14646;
+}
+
+td {
+    padding: 1rem;
+    border: 1px solid #A14646;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fce5bd;
+}
+
+tbody tr:hover {
+    background-color: #f5d9a5;
+}
+
+/* Delete Button */
+
+.delete_button {
+    background-color: #A14646;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.delete_button:hover {
+    background-color: #7a3030;
+}
+
 @media (min-width: 1024px) {
     main {
         padding: 2rem 1.5rem;

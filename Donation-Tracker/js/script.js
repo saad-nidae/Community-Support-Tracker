@@ -8,11 +8,34 @@
 const donationData = {};
 
 // Stores all donations.
-const donations = [];
+let donations = [];
 
-// Local storage.
-const localStorage = "donations";
+// Local storage key.
+const LOCAL_STORAGE_KEY = "donations";
 
+/**
+ * Loads donations from localStorage.
+ */
+const loadDonations = () => {
+    const savedDonations = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (savedDonations) {
+        try {
+            donations = JSON.parse(savedDonations);
+            if (!Array.isArray(donations)) {
+                donations = [];
+            }
+        } catch (error) {
+            donations = [];
+            console.log("Unable to load the donations:", error);
+        }
+    }
+};
+/**
+ * Saves donations to localStorage.
+ */
+const saveDonations = () => {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(donations));
+};
 
 /**
  * Processes the donation form data.
@@ -35,7 +58,6 @@ const displayDonations = () => {
     const tableBody = document.getElementById("donation_table_body");
 
     tableBody.innerHTML = "";
-
     donations.forEach((donation, index) => {
         const row = document.createElement("tr");
         // Community Support (Charity Name).
@@ -72,6 +94,17 @@ const displayDonations = () => {
     updateTotal();
 };
 
+/**
+ * Deletes a donation from the array and localStorage.
+ *
+ * @param index The position of the donation in the array.
+ */
+const deleteDonation = (index) => {
+    donations.splice(index, 1);
+
+    saveDonations();
+    displayDonations();
+};
 /**
  * Calculates and displays the total donations.
  */
@@ -238,13 +271,9 @@ const formFieldHasInput = (fieldElement) => {
 function init() {
     const form = document.getElementById("survey_form");
     const tableBody = document.getElementById("donation_table_body");
-
+    console.log("Table found:", tableBody);
     console.log("Form found:", form);
-
-    // Load previously saved donations.
     loadDonations();
-
-    // Display saved donations.
     displayDonations();
 
     if (form) {
@@ -256,7 +285,6 @@ function init() {
         tableBody.addEventListener("click", (e) => {
             if (e.target.classList.contains("delete_button")) {
                 const index = Number(e.target.dataset.index);
-
                 deleteDonation(index);
             }
         });
