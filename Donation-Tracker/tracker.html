@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../styles.css" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
     <script src="js/bundle.js" defer></script>
     <title>Donation Tracker</title>
 </head>
@@ -17,9 +17,9 @@
     </header>
 
     <nav>
-        <a href="/tracker.html">Donation Tracker</a>
-        <a href="../volunteer-hours.html">Volunteer Hours Tracker</a>
-        <a href="../event-signup.html">Event Signup</a>
+        <a href="">Donation Tracker</a>
+        <a href="">Volunteer Hours Tracker</a>
+        <a href="">Event Signup</a>
     </nav>
 
     <main>
@@ -77,6 +77,28 @@
             </div>
 
         </form>
+        <section id="existing_donations">
+            <h2>Existing Donations</h2>
+
+            <table id="donation_table">
+                <thead>
+                    <tr>
+                        <th>Community Support Form</th>
+                        <th>Donation Amount</th>
+                        <th>Date</th>
+                        <th>Comment from donor</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody id="donation_table_body">
+                </tbody>
+            </table>
+        </section>
+        <section id="donation_summary">
+            <h2>Donation Summary</h2>
+            <p> Total Donated: $<span id="total_donated">0.00</span></p>
+        </section>
     </main>
 
     <footer>
