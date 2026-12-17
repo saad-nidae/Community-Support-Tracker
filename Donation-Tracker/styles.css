@@ -99,7 +99,6 @@ button {
     color: #ffffff;
     border: none;
     border-radius: 0.5rem;
-    /* --radius-md */
     font-size: 1rem;
     cursor: pointer;
 }
@@ -120,6 +119,69 @@ button {
 #form-message {
     color: #1d4d1d;
     font-weight: 600;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem auto;
+    background-color: #ffffff;
+    color: #3b1414;
+    text-align: left;
+}
+
+#existing_donations {
+    max-width: 60rem;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #A14646;
+    color: #fbc982;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+#existing_donations h2 {
+    margin-bottom: 1rem;
+}
+
+th {
+    background-color: #A14646;
+    color: #fbc982;
+    padding: 1rem;
+    border: 1px solid #A14646;
+}
+
+td {
+    padding: 1rem;
+    border: 1px solid #A14646;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fce5bd;
+}
+
+tbody tr:hover {
+    background-color: #f5d9a5;
+}
+
+#donation_summary {
+    max-width: 60rem;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #A14646;
+    color: #fbc982;
+    border-radius: 0.5rem;
+}
+
+.delete_button {
+    background-color: #A14646;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.delete_button:hover {
+    background-color: #7a3030;
 }
 
 @media (min-width: 1024px) {

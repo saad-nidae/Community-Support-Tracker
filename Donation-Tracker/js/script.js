@@ -7,6 +7,36 @@
 // Stores donation information temporarily.
 const donationData = {};
 
+// Stores all donations.
+let donations = [];
+
+// Local storage key.
+const LOCAL_STORAGE_KEY = "donations";
+
+/**
+ * Loads donations from localStorage.
+ */
+const loadDonations = () => {
+    const savedDonations = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (savedDonations) {
+        try {
+            donations = JSON.parse(savedDonations);
+            if (!Array.isArray(donations)) {
+                donations = [];
+            }
+        } catch (error) {
+            donations = [];
+            console.log("Unable to load the donations:", error);
+        }
+    }
+};
+/**
+ * Saves donations to localStorage.
+ */
+const saveDonations = () => {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(donations));
+};
+
 /**
  * Processes the donation form data.
  *
@@ -20,6 +50,71 @@ const processDonation = () => {
         donation_date: document.getElementById("donation_date").value,
         message: document.getElementById("message").value.trim()
     };
+};
+/**
+ * Displays all donations in the table.
+ */
+const displayDonations = () => {
+    const tableBody = document.getElementById("donation_table_body");
+
+    tableBody.innerHTML = "";
+    donations.forEach((donation, index) => {
+        const row = document.createElement("tr");
+        // Community Support (Charity Name).
+        const charityCell = document.createElement("td");
+        charityCell.textContent = donation.charity_name;
+        row.appendChild(charityCell);
+        // The donation amount.
+        const amountCell = document.createElement("td");
+        amountCell.textContent = "$" + Number(donation.donation_amount).toFixed(2); row.appendChild(amountCell);
+        // The donation date.
+        const dateCell = document.createElement("td");
+        dateCell.textContent = donation.donation_date;
+        row.appendChild(dateCell);
+        // The comment from donor.
+        const messageCell = document.createElement("td");
+        messageCell.textContent = donation.message;
+        row.appendChild(messageCell);
+        // The delete button.
+        const deleteCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.classList.add("delete_button");
+        deleteButton.dataset.index = index;
+
+        deleteCell.appendChild(deleteButton);
+        row.appendChild(deleteCell);
+
+        tableBody.appendChild(row);
+    });
+
+    updateTotal();
+};
+
+/**
+ * Deletes a donation from the array and localStorage.
+ *
+ * @param index The position of the donation in the array.
+ */
+const deleteDonation = (index) => {
+    donations.splice(index, 1);
+
+    saveDonations();
+    displayDonations();
+};
+/**
+ * Calculates and displays the total donations.
+ */
+const updateTotal = () => {
+    const totalElement = document.getElementById("total_donated");
+
+    const total = donations.reduce((sum, donation) => {
+        return sum + Number(donation.donation_amount);
+    }, 0);
+
+    totalElement.textContent = total.toFixed(2);
 };
 
 const validate = (e) => {
@@ -51,8 +146,11 @@ const submitDonation = (e) => {
     if (validate(e)) {
         // Store donation information in the temporary object
         Object.assign(donationData, processDonation());
-
-        console.log("Donation submitted:", donationData);
+        donations.push({ ...donationData });
+        console.log("Donations array:", donations);
+        saveDonations();
+        displayDonations();
+        console.log("Table after update:", document.getElementById("donation_table_body").innerHTML);
     }
 };
 
@@ -163,26 +261,37 @@ const formFieldHasInput = (fieldElement) => {
     return true;
 }
 
-
 /**
  * Initializes the page.
  */
 function init() {
     const form = document.getElementById("survey_form");
-
+    const tableBody = document.getElementById("donation_table_body");
+    console.log("Table found:", tableBody);
     console.log("Form found:", form);
+    loadDonations();
+    displayDonations();
 
     if (form) {
         form.addEventListener("submit", submitDonation);
     }
+
+    // Handle delete button clicks.
+    if (tableBody) {
+        tableBody.addEventListener("click", (e) => {
+            if (e.target.classList.contains("delete_button")) {
+                const index = Number(e.target.dataset.index);
+                deleteDonation(index);
+            }
+        });
+    }
 }
 
-// Determine if the script is running in the browser
 if (typeof window !== "undefined") {
-    window.onload = init;
+    window.addEventListener("DOMContentLoaded", init);
 }
 
-// Allows the methods to be accessed by a node module
+// Allows methods to be accessed by a Node module.
 module.exports = {
     validate,
     formHasErrors,
@@ -191,5 +300,11 @@ module.exports = {
     init,
     processDonation,
     submitDonation,
+    displayDonations,
+    deleteDonation,
+    loadDonations,
+    saveDonations,
+    updateTotal,
+    donations,
     donationData
 };

@@ -1,69 +1,38 @@
-# Website UI & CSS Style Guide
+# Community Support Tracker – Style Guide
 
-This document defines the visual tokens, layout rules, and CSS conventions for the website.
+## 1. Color Palette
 
-## 1. Design Tokens (CSS Variables)
-Always use defined CSS custom properties (`var(--...)`) rather than hardcoding hex values or pixel sizes.
+* Primary Brand Red: `#A14646` (Page background, main text, borders, buttons)
+* Secondary Warm Peach: `#fbc982` (Main content background, header/footer text)
+* Navigation Link Gold: `#FDB773` (Nav links)
+* Dark Burgundy: `#3b1414` (Form labels and legends)
+* Focus Outline: `#5c2727` (Keyboard focus indicator)
+* Error Red: `#7a0000` (Validation error messages)
+* Success Green: `#1d4d1d` (Form confirmation messages)
+* White: `#ffffff` (Button text)
 
-### Colors
-- **Brand:** `--color-primary` (`#2563EB`), `--color-primary-hover` (`#1D4ED8`)
-- **Neutrals:** `--color-bg` (`#FFFFFF`), `--color-surface` (`#F8FAFC`), `--color-border` (`#E2E8F0`)
-- **Text:** `--color-text-main` (`#0F172A`), `--color-text-muted` (`#475569`)
-- **Status:** `--color-success` (`#16A34A`), `--color-error` (`#DC2626`)
+## 2. Typography
 
-### Typography
-- **Font Families:** `--font-sans` (`'Inter', system-ui, sans-serif`), `--font-mono` (`'Fira Code', monospace`)
-- **Scale:** Base size is `16px` (`1rem`). Use `rem` for font sizes and `em` or unitless values for line-height.
-  - **H1:** `2.25rem` / line-height `1.2` / weight `700`
-  - **H2:** `1.75rem` / line-height `1.25` / weight `600`
-  - **Body:** `1rem` / line-height `1.6` / weight `400`
-  - **Small/Caption:** `0.875rem` / line-height `1.4` / weight `400`
+* Page Title (`h1`): `2.25rem` (`36px`), bold (`700`), `1.2` line height
+* Section Heading (`h2`): `1.75rem` (`28px`), semi-bold (`600`), `1.25` line height
+* Body & Inputs: `1rem` (`16px`) default size
+* Error Text (`.error`): `0.875rem` (`14px`), `1.4` line height
+* Text Alignment: Centered globally (`body`, `main`, `footer`); left-aligned inside form lists (`li`)
 
-### Spacing & Radius
-- **Spacing Scale:** Multiples of `4px` (`0.25rem`): `--space-1` (`4px`), `--space-2` (`8px`), `--space-4` (`16px`), `--space-6` (`24px`), `--space-8` (`32px`), `--space-12` (`48px`).
-- **Border Radius:** `--radius-sm` (`4px`), `--radius-md` (`8px`), `--radius-lg` (`16px`), `--radius-full` (`9999px`).
+## 3. Layout & Spacing
 
----
+* Main Container (`main`): `1.5rem 1rem` padding on mobile; expands to `2rem 1.5rem` on desktop (`min-width: 1024px`).
+* Navigation (`nav`): Flexbox layout, centered, wrapping enabled with `0.5rem` gap and `1rem` padding.
+* Forms (`form`): Centered with a maximum width of `32rem` (`512px`). Form list items (`li`) use `1rem` bottom margin with no bullet points.
 
-## 2. Layout & Breakpoints
-- **Approach:** Write mobile-first CSS (`min-width` media queries).
-- **Max Container Width:** `1200px` centered with `16px` (`--space-4`) horizontal padding on mobile and `24px` (`--space-6`) on desktop.
-- **Breakpoints:**
-  - `sm`: `640px` (Large phones / small tablets)
-  - `md`: `768px` (Tablets)
-  - `lg`: `1024px` (Laptops / small desktops)
-  - `xl`: `1280px` (Large desktops)
+## 4. Components & Borders
 
----
+* Buttons (`button`): Solid `#A14646` background, `#ffffff` text, no border, `0.5rem` border radius (`--radius-md`), `0 1.5rem` horizontal padding.
+* Text, Number & Date Inputs: Full width (`100%`), `2px solid #A14646` border, `0.25rem` border radius (`--radius-sm`), `0.5rem` padding, `box-sizing: border-box`.
+* Fieldsets (`fieldset`): `2px solid #A14646` border, `0.5rem` border radius.
 
-## 3. CSS Architecture & Rules
-- **Naming Convention:** Use BEM (`block__element--modifier`, e.g., `.card__title--featured`) in `kebab-case`.
-- **Low Specificity:** Style with classes only. Avoid styling raw HTML tags (outside of base resets) or using `#id` selectors.
-- **No `!important`:** Never use `!important` except for utility override classes (e.g., `.sr-only`, `.hidden`).
-- **Units:** Use `rem` for typography, `px` for `1px` borders/hairlines, and `%` / `vw` / `fr` for layout widths.
-- **Layout Tools:** Use CSS Grid for two-dimensional page/card layouts and Flexbox for one-dimensional alignment (navbars, button groups).
+## 5. Accessibility Standards
 
-**Do:**
-```css
-.btn--primary {
-  background-color: var(--color-primary);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-}
-```
-
-**Don't:**
-```css
-#header div.nav > button {
-  background-color: #2563EB !important;
-  padding: 8px 16px;
-}
-```
-
----
-
-## 4. Accessibility & States
-- **Focus States:** Never remove `:focus-visible` outlines without providing a high-contrast custom focus ring.
-- **Contrast:** All body text must maintain at least a `4.5:1` contrast ratio against its background.
-- **Interactive Targets:** Buttons and links must have a minimum clickable area of `44px × 44px` on touch screens.
-- **Motion:** Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
+* Touch Targets: All interactive elements (`nav a`, `button`, inputs, and `fieldset label`) must have a minimum height/width of `44px`.
+* Focus States (`:focus-visible`): `3px solid #5c2727` outline with a `2px` offset for keyboard navigation.
+* Form Feedback: Error messages (`.error`) stay hidden (`display: none`) until triggered and reserve `1.4em` minimum height to prevent layout shifts.
