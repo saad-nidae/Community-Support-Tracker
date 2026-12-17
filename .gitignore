@@ -1,0 +1,10 @@
+# Node dependencies
+node_modules/
+.DS_Store
+
+# Jest test files
+tests/
+*.test.js
+
+*package.json
+*package-lock.json

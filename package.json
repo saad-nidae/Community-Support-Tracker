@@ -1,23 +1,23 @@
 {
   "name": "community-support-tracker",
   "version": "1.0.0",
-  "description": "- Saad Nidae\r - Eric Tarrant\r - Daniel Zarco",
-  "main": "event-signup.js",
-  "scripts": {
-    "test": "jest"
+  "description": "Community Support Tracker - Saad Nidae, Eric Tarrant, Daniel Zarco",
+  "homepage": "https://github.com/saad-nidae/Community-Support-Tracker#readme",
+  "bugs": {
+    "url": "https://github.com/saad-nidae/Community-Support-Tracker/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/saad-nidae/Community-Support-Tracker.git"
   },
+  "main": "event-signup.js",
+  "scripts": {
+    "test": "jest"
+  },
   "keywords": [],
-  "author": "",
+  "author": "Saad Nidae, Daniel Zarco, Eric Tarrant",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/saad-nidae/Community-Support-Tracker/issues"
-  },
-  "homepage": "https://github.com/saad-nidae/Community-Support-Tracker#readme",
   "devDependencies": {
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2"
