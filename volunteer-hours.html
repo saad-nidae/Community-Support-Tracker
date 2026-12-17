@@ -54,7 +54,31 @@
             <button type="submit">
                 Submit
             </button>
+            <p id="form-message" aria-live="polite"></p>
         </form>
+        <section id="log-section">
+            <h2>
+                Volunteer Log
+            </h2>
+            <div id="summary">
+                <p>Total hours volunteered: <strong id="total-hours">0</strong></p>
+            </div>
+            <div class="table-wrapper">
+                <table id="log-table">
+                    <caption>Logged volunteer hours</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Charity Name</th>
+                            <th scope="col">Hours</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log-body"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
     <footer>
         <div>
