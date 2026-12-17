@@ -80,11 +80,22 @@ describe("Donation Tracker Tests", () => {
         });
     });
 
+<<<<<<< HEAD
     // Integration tests
     describe("Donation Table", () => {
         test("updates the table after donation data is added", () => {
             donations.push({
                 charity_name: "Test Charity",
+=======
+    describe("Donation Data Processing", () => {
+
+        test("returns the correct temporary donation object", () => {
+            const result = processDonation();
+
+            expect(result).toEqual({
+                charity_name: "Eric Tarrant",
+                email: "eric@gmail.com",
+>>>>>>> 1daa1ae0cf2b00c54a76c38354ca2df2f243b87f
                 donation_amount: 25,
                 donation_date: "2026-12-03",
                 message: "Test donation"
